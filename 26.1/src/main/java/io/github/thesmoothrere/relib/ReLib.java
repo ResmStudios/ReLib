@@ -19,7 +19,9 @@ import java.util.Collection;
  */
 public class ReLib implements ModInitializer {
     /** No-arg constructor. */
-    public ReLib() {}
+    public ReLib() {
+        // No args costructor
+    }
 
     @Override
     public void onInitialize() {

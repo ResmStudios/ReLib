@@ -20,7 +20,7 @@
       "io.github.thesmoothrere.relib.ReLib"
     ],
     "client": [
-      "io.github.thesmoothrere.relib.ReLibClient"
+      "io.github.thesmoothrere.relib.client.ReLibClient"
     ]
   },
   "depends": {

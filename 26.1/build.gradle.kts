@@ -21,7 +21,6 @@ val modDescription = prop("modDescription")
 val modAuthor = prop("modAuthor")
 val modLicense = prop("modLicense")
 val minecraftVersion = prop("minecraftVersion")
-val fabricApiVersion = prop("fabricApiVersion")
 val javaVersion = prop("javaVersion")
 
 val modReleaseType = prop("modReleaseType")
@@ -56,11 +55,6 @@ loom {
 dependencies {
     minecraft("com.mojang:minecraft:$minecraftVersion")
     implementation(libs.fabric.loader)
-
-    implementation(provider {
-        include(fabricApi.module("fabric-api-base", fabricApiVersion))
-        include(fabricApi.module("fabric-resource-loader-v1", fabricApiVersion))
-    })
 }
 
 tasks.processResources {
@@ -72,7 +66,6 @@ tasks.processResources {
         "author" to modAuthor,
         "license" to modLicense,
         "minecraftVersion" to minecraftVersion,
-        "fabricApiVersion" to fabricApiVersion,
         "javaVersion" to javaVersion
     )
 

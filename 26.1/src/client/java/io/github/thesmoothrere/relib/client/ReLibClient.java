@@ -1,5 +1,6 @@
-package io.github.thesmoothrere.relib;
+package io.github.thesmoothrere.relib.client;
 
+import io.github.thesmoothrere.relib.Constants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
