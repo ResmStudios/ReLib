@@ -5,6 +5,10 @@ import org.gradle.api.Action;
 import org.gradle.api.tasks.Nested;
 
 public abstract class ModrinthConfig extends PublisherConfig {
+    public abstract Boolean isFeatured();
+
+    public abstract String status();
+
     @Nested
     public abstract ModrinthDependencies getDependencies();
 
