@@ -39,13 +39,16 @@ public abstract class PublishToCurseforgeTask extends DefaultTask {
         if (dependencies.getTool().isPresent()) {
             dependencies.getTool().get().forEach(pId -> relationItems.add(new CurseforgeRelationItem(pId, "tool")));
         }
+        List<String> combinedGameVersions = new ArrayList<>();
+        combinedGameVersions.addAll(extension.getVersions().get());
+        combinedGameVersions.addAll(extension.getLoaders().get());
 
         CurseforgePayload payload = new CurseforgePayload(
                 extension.getDisplayName().get(),
                 extension.getChangelog().get(),
                 curseforge.changelogType().getOrElse("markdown"),
                 extension.getReleaseType().getOrElse("release"),
-                curseforge.versionNames().get(),
+                combinedGameVersions,
                 curseforge.isManualRelease().getOrElse(false),
                 new CurseforgeRelations(List.copyOf(relationItems))
         );

@@ -8,4 +8,5 @@ public final class Constants {
     }
 
     public static final Set<String> VALID_RELEASE_TYPE = Set.of("release", "beta", "alpha");
+    public static final Set<String> VALID_CHANGELOG_TYPE = Set.of("markdown", "text", "html");
 }
