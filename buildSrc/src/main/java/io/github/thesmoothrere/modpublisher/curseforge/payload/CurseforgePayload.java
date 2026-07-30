@@ -9,7 +9,7 @@ public record CurseforgePayload(
         @SerializedName("changelog") String changelog,
         @SerializedName("changelogType") String changelogType,
         @SerializedName("releaseType") String releaseType,
-        @SerializedName("gameVersions") List<Integer> gameVersions,
+//        @SerializedName("gameVersions") List<Integer> gameVersions,
         @SerializedName("gameVersionNames") List<String> gameVersionNames,
         @SerializedName("isMarkedForManualRelease") Boolean isMarkedForManualRelease,
         @SerializedName("relations") CurseforgeRelations relations

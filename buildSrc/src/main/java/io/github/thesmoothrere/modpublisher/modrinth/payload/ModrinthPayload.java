@@ -5,6 +5,7 @@ import com.google.gson.annotations.SerializedName;
 import java.util.List;
 
 public record ModrinthPayload(
+        @SerializedName("project_id") String projectId,
         @SerializedName("name") String name,
         @SerializedName("version_number") String versionNumber,
         @SerializedName("changelog") String changelog,
@@ -13,6 +14,7 @@ public record ModrinthPayload(
         @SerializedName("version_type") String versionType,
         @SerializedName("loaders") List<String> loaders,
         @SerializedName("featured") Boolean featured,
-        @SerializedName("status") String status
+        @SerializedName("status") String status,
+        @SerializedName("file_parts") List<String> fileParts
 ) {
 }

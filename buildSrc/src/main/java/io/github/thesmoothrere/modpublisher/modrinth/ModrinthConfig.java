@@ -2,12 +2,13 @@ package io.github.thesmoothrere.modpublisher.modrinth;
 
 import io.github.thesmoothrere.modpublisher.core.PublisherConfig;
 import org.gradle.api.Action;
+import org.gradle.api.provider.Property;
 import org.gradle.api.tasks.Nested;
 
 public abstract class ModrinthConfig extends PublisherConfig {
-    public abstract Boolean isFeatured();
+    public abstract Property<Boolean> isFeatured();
 
-    public abstract String status();
+    public abstract Property<String> status();
 
     @Nested
     public abstract ModrinthDependencies getDependencies();
