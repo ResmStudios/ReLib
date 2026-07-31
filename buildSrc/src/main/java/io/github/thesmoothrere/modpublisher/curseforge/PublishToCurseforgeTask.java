@@ -5,7 +5,6 @@ import io.github.thesmoothrere.modpublisher.curseforge.payload.CurseforgePayload
 import io.github.thesmoothrere.modpublisher.curseforge.payload.CurseforgeRelationItem;
 import io.github.thesmoothrere.modpublisher.curseforge.payload.CurseforgeRelations;
 import org.gradle.api.DefaultTask;
-import org.gradle.api.provider.Property;
 import org.gradle.api.tasks.Internal;
 import org.gradle.api.tasks.TaskAction;
 
@@ -27,7 +26,7 @@ public abstract class PublishToCurseforgeTask extends DefaultTask {
 
     @TaskAction
     public void executeUpload() {
-        ModPublisherExtension extension = getExtensionContainer().get();
+        ModPublisherExtension extension = getExtensionContainer();
         CurseforgeConfig curseforge = extension.getCurseforge();
 
         List<CurseforgeRelationItem> relationItems = new ArrayList<>();
