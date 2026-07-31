@@ -35,6 +35,11 @@ public abstract class PublishToModrinthTask extends DefaultTask {
         if (dependencies.getEmbedded().isPresent()) {
             dependencies.getEmbedded().get().forEach(pId -> dependencyItems.add(new ModrinthDependencyItem(pId, "embedded")));
         }
+        String environment = switch (extension.getEnvironment().get()) {
+            case CLIENT -> "client_only";
+            case SERVER -> "server_only";
+            case BOTH -> "client_and_server";
+        };
 
         ModrinthPayload payload = new ModrinthPayload(
                 modrinthConfig.getProjectId().get(),
@@ -48,7 +53,7 @@ public abstract class PublishToModrinthTask extends DefaultTask {
                 extension.getLoaders().get(),
                 modrinthConfig.getFeatured().getOrElse(true),
                 modrinthConfig.getStatus().getOrElse("listed"),
-                modrinthConfig.getEnvironment().get()
+                environment
         );
 
         String token = modrinthConfig.getToken().get();

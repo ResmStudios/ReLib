@@ -1,3 +1,5 @@
+import io.github.thesmoothrere.modpublisher.core.EnvType
+
 plugins {
     id("net.fabricmc.fabric-loom")
     id("mod-publisher")
@@ -101,18 +103,17 @@ modPublisher {
     changelog = rootProject.file("changelogs/v$mcModVersion.md").readText()
     versions = listOf("26.1", "26.1.1", "26.1.2")
     loaders = listOf("fabric")
+    environment = EnvType.CLIENT
     file.set(file("build/libs/$modId-$mcModVersion.jar"))
 
     curseforge {
         token = System.getenv("CURSEFORGE_TOKEN")
         projectId = curseforgeId
-        environment = "Client"
     }
 
     modrinth {
         token = System.getenv("MODRINTH_TOKEN")
         projectId = modrinthId
-        environment = "client_only_server_optional"
     }
 }
 

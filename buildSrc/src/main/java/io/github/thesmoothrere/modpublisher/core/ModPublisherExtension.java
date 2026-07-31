@@ -21,6 +21,8 @@ public abstract class ModPublisherExtension {
 
     public abstract ListProperty<String> getLoaders();
 
+    public abstract Property<EnvType> getEnvironment();
+
     public abstract RegularFileProperty getFile();
 
     @Nested
