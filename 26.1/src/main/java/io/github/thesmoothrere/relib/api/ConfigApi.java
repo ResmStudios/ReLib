@@ -31,4 +31,18 @@ public interface ConfigApi {
             throw new IllegalStateException("Config class " + clazz.getName() + " is missing @Config annotation");
         return annotation;
     }
+
+    /**
+     * Fired right before the config file is reloaded from disk.
+     */
+    default void onPreReload() {
+        // Optional custom logic before reloading
+    }
+
+    /**
+     * Fired right after the config file has been reloaded into memory.
+     */
+    default void onPostReload() {
+        // Optional custom logic after reloading (e.g., rebuilding caches, refreshing renderers)
+    }
 }

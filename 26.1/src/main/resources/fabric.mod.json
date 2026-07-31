@@ -23,6 +23,12 @@
       "io.github.thesmoothrere.relib.client.ReLibClient"
     ]
   },
+  "mixins": [
+    {
+      "config": "relib.client.mixins.json",
+      "environment": "client"
+    }
+  ],
   "depends": {
     "minecraft": ">=${minecraftVersion}",
     "java": "~${javaVersion}"

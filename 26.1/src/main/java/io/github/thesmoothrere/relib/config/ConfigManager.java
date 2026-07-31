@@ -5,9 +5,7 @@ import io.github.thesmoothrere.relib.api.ConfigApi;
 import io.github.thesmoothrere.relib.config.option.ConfigOption;
 import org.jspecify.annotations.NonNull;
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 /**
  * Central registry for configuration instances.
@@ -60,6 +58,35 @@ public final class ConfigManager {
      */
     public static void save(ConfigApi config) {
         getWriter(config).saveConfig();
+    }
+
+    // Quick helper to look up a config instance by its string ID/name
+    public static Optional<ConfigApi> getByName(String name) {
+        return CONFIGS.values().stream()
+                .filter(c -> c.getConfigName().equalsIgnoreCase(name))
+                .findFirst();
+    }
+
+    public static Collection<String> getRegisteredConfigNames() {
+        return CONFIGS.values().stream().map(ConfigApi::getConfigName).toList();
+    }
+
+    /**
+     * Reloads a singular config instance from disk, triggering mod-specific logic.
+     */
+    public static void reloadConfig(ConfigApi config) {
+        Constants.LOGGER.info("Reloading configuration file: {}", config.getConfigName());
+        config.onPreReload(); // Custom logic from the dependent mod executes here
+        load(config);
+        config.onPostReload(); // Custom logic from the dependent mod executes here
+    }
+
+    /**
+     * Reloads all currently registered config instances.
+     */
+    public static void reloadAll() {
+        Constants.LOGGER.info("Reloading all registered configuration files...");
+        CONFIGS.values().forEach(ConfigManager::reloadConfig);
     }
 
     private static @NonNull ConfigWriter getWriter(ConfigApi config) {

@@ -1,6 +1,7 @@
 package io.github.thesmoothrere.relib.client;
 
 import io.github.thesmoothrere.relib.Constants;
+import io.github.thesmoothrere.relib.client.command.ClientCommandRegistry;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -16,5 +17,6 @@ public class ReLibClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         Constants.LOGGER.info(Constants.MOD_NAME + " client initialized!");
+        ClientCommandRegistry.init();
     }
 }
