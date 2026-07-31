@@ -10,6 +10,8 @@ public abstract class CurseforgeConfig extends PublisherConfig {
 
     public abstract Property<Boolean> isManualRelease();
 
+    public abstract Property<String> getEnvironment();
+
     @Nested
     public abstract CurseforgeDependencies getDependencies();
 

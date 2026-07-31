@@ -35,10 +35,10 @@ public abstract class PublishToModrinthTask extends DefaultTask {
         if (dependencies.getEmbedded().isPresent()) {
             dependencies.getEmbedded().get().forEach(pId -> dependencyItems.add(new ModrinthDependencyItem(pId, "embedded")));
         }
-        List<String> fileParts = List.of("file");
 
         ModrinthPayload payload = new ModrinthPayload(
                 modrinthConfig.getProjectId().get(),
+                List.of("file"),
                 extension.getDisplayName().get(),
                 extension.getVersion().get(),
                 extension.getChangelog().get(),
@@ -47,12 +47,12 @@ public abstract class PublishToModrinthTask extends DefaultTask {
                 extension.getReleaseType().getOrElse("release"),
                 extension.getLoaders().get(),
                 modrinthConfig.isFeatured().getOrElse(true),
-                modrinthConfig.status().getOrElse("listed"),
-                fileParts
+                modrinthConfig.getStatus().getOrElse("listed"),
+                modrinthConfig.getEnvironment().get()
         );
 
         String token = modrinthConfig.getToken().get();
-        File modJar = extension.getModJar().get().getAsFile();
+        File modJar = extension.getFile().get().getAsFile();
 
         new ModrinthPublisher(token).publish(payload, modJar);
     }

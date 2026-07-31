@@ -42,6 +42,7 @@ public abstract class PublishToCurseforgeTask extends DefaultTask {
         List<String> combinedGameVersions = new ArrayList<>();
         combinedGameVersions.addAll(extension.getVersions().get());
         combinedGameVersions.addAll(extension.getLoaders().get());
+        combinedGameVersions.add(curseforge.getEnvironment().get());
 
         CurseforgePayload payload = new CurseforgePayload(
                 extension.getDisplayName().get(),
@@ -55,7 +56,7 @@ public abstract class PublishToCurseforgeTask extends DefaultTask {
 
         String token = curseforge.getToken().get();
         String projectId = curseforge.getProjectId().get();
-        File modJar = extension.getModJar().get().getAsFile();
+        File modJar = extension.getFile().get().getAsFile();
 
         new CurseforgePublisher(token, projectId).publish(payload, modJar);
     }

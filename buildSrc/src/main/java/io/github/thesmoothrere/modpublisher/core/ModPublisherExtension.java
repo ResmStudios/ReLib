@@ -21,7 +21,7 @@ public abstract class ModPublisherExtension {
 
     public abstract ListProperty<String> getLoaders();
 
-    public abstract RegularFileProperty getModJar();
+    public abstract RegularFileProperty getFile();
 
     @Nested
     public abstract CurseforgeConfig getCurseforge();

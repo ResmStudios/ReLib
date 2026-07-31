@@ -9,9 +9,11 @@ repositories {
 }
 
 val gsonVersion = "2.14.0"
+val okHtppVersion = "5.4.0"
 
 dependencies {
-    implementation("com.google.code.gson:gson:${gsonVersion}")
+    implementation("com.google.code.gson:gson:$gsonVersion")
+    implementation("com.squareup.okhttp3:okhttp:$okHtppVersion")
 }
 
 gradlePlugin {

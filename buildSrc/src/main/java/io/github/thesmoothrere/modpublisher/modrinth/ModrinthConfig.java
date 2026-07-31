@@ -8,7 +8,9 @@ import org.gradle.api.tasks.Nested;
 public abstract class ModrinthConfig extends PublisherConfig {
     public abstract Property<Boolean> isFeatured();
 
-    public abstract Property<String> status();
+    public abstract Property<String> getStatus();
+
+    public abstract Property<String> getEnvironment();
 
     @Nested
     public abstract ModrinthDependencies getDependencies();
