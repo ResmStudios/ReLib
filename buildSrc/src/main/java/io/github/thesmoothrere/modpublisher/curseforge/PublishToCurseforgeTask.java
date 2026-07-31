@@ -6,7 +6,7 @@ import io.github.thesmoothrere.modpublisher.curseforge.payload.CurseforgeRelatio
 import io.github.thesmoothrere.modpublisher.curseforge.payload.CurseforgeRelations;
 import org.gradle.api.DefaultTask;
 import org.gradle.api.provider.Property;
-import org.gradle.api.tasks.Nested;
+import org.gradle.api.tasks.Internal;
 import org.gradle.api.tasks.TaskAction;
 
 import java.io.File;
@@ -14,8 +14,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class PublishToCurseforgeTask extends DefaultTask {
-    @Nested
-    public abstract Property<ModPublisherExtension> getExtensionContainer();
+    private ModPublisherExtension extensionContainer;
+
+    @Internal
+    public ModPublisherExtension getExtensionContainer() {
+        return this.extensionContainer;
+    }
+
+    public void setExtensionContainer(ModPublisherExtension extensionContainer) {
+        this.extensionContainer = extensionContainer;
+    }
 
     @TaskAction
     public void executeUpload() {

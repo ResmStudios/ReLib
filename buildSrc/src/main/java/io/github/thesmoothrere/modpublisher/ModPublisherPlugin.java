@@ -19,7 +19,7 @@ public class ModPublisherPlugin implements Plugin<Project> {
         TaskProvider<PublishToCurseforgeTask> publishToCurseforge =
                 target.getTasks().register("publishToCurseforge", PublishToCurseforgeTask.class,
                         task -> {
-                            task.getExtensionContainer().set(modPublisher);
+                            task.setExtensionContainer(modPublisher);
                             task.setGroup(GROUP_NAME);
                             task.setDescription("Upload mod to Curseforge platform");
                         });
@@ -27,7 +27,7 @@ public class ModPublisherPlugin implements Plugin<Project> {
         TaskProvider<PublishToModrinthTask> publishToModrinth =
                 target.getTasks().register("publishToModrinth", PublishToModrinthTask.class,
                         task -> {
-                            task.getExtensionContainer().set(modPublisher);
+                            task.setExtensionContainer(modPublisher);
                             task.setGroup(GROUP_NAME);
                             task.setDescription("Upload mod to Modrinth platform");
                         });

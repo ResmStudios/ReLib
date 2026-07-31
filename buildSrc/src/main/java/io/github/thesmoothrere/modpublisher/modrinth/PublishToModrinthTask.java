@@ -4,8 +4,7 @@ import io.github.thesmoothrere.modpublisher.core.ModPublisherExtension;
 import io.github.thesmoothrere.modpublisher.modrinth.payload.ModrinthDependencyItem;
 import io.github.thesmoothrere.modpublisher.modrinth.payload.ModrinthPayload;
 import org.gradle.api.DefaultTask;
-import org.gradle.api.provider.Property;
-import org.gradle.api.tasks.Nested;
+import org.gradle.api.tasks.Internal;
 import org.gradle.api.tasks.TaskAction;
 
 import java.io.File;
@@ -13,12 +12,20 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class PublishToModrinthTask extends DefaultTask {
-    @Nested
-    public abstract Property<ModPublisherExtension> getExtensionContainer();
+    private ModPublisherExtension extensionContainer;
+
+    @Internal
+    public ModPublisherExtension getExtensionContainer() {
+        return this.extensionContainer;
+    }
+
+    public void setExtensionContainer(ModPublisherExtension extensionContainer) {
+        this.extensionContainer = extensionContainer;
+    }
 
     @TaskAction
     public void executeUpload() {
-        ModPublisherExtension extension = getExtensionContainer().get();
+        ModPublisherExtension extension = getExtensionContainer();
         ModrinthConfig modrinthConfig = extension.getModrinth();
 
         List<ModrinthDependencyItem> dependencyItems = new ArrayList<>();
