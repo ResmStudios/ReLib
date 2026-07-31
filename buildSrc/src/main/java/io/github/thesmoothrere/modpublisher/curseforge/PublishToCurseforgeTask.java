@@ -68,7 +68,7 @@ public abstract class PublishToCurseforgeTask extends DefaultTask {
                 extension.getReleaseType().getOrElse("release"),
                 combinedGameVersions,
                 curseforge.getManualRelease().getOrElse(false),
-                new CurseforgeRelations(List.copyOf(relationItems))
+                relationItems.isEmpty() ? null : new CurseforgeRelations(List.copyOf(relationItems))
         );
 
         String token = curseforge.getToken().get();

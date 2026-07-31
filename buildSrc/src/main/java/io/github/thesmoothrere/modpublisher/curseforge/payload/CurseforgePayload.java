@@ -2,6 +2,7 @@ package io.github.thesmoothrere.modpublisher.curseforge.payload;
 
 import com.google.gson.annotations.SerializedName;
 
+import javax.annotation.Nullable;
 import java.util.List;
 
 public record CurseforgePayload(
@@ -12,6 +13,6 @@ public record CurseforgePayload(
 //        @SerializedName("gameVersions") List<Integer> gameVersions,
         @SerializedName("gameVersionNames") List<String> gameVersionNames,
         @SerializedName("isMarkedForManualRelease") Boolean isMarkedForManualRelease,
-        @SerializedName("relations") CurseforgeRelations relations
+        @SerializedName("relations") @Nullable CurseforgeRelations relations
 ) {
 }

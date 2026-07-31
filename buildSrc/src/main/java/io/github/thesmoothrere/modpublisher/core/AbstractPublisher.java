@@ -46,11 +46,11 @@ public abstract class AbstractPublisher {
         try (Response response = CLIENT.newCall(request).execute()) {
             if (!response.isSuccessful()) {
                 throw new PlatformPublishFailedException(
-                        platform + " upload failed: " + response.code() + " " + response.message()
+                        platform + " upload failed: " + response.code() + " " + response.body().string()
                 );
             }
         } catch (IOException e) {
-            throw new RuntimeException(platform + " upload failed", e);
+            throw new RuntimeException(platform + " upload failed trhow " + e.getMessage(), e);
         }
     }
 }
