@@ -29,11 +29,11 @@ public abstract class ModPublisherExtension {
     @Nested
     public abstract ModrinthConfig getModrinth();
 
-    public void curseforge(Action<? super PublisherConfig> action) {
+    public void curseforge(Action<? super CurseforgeConfig> action) {
         action.execute(getCurseforge());
     }
 
-    public void modrinth(Action<? super PublisherConfig> action) {
+    public void modrinth(Action<? super ModrinthConfig> action) {
         action.execute(getModrinth());
     }
 }

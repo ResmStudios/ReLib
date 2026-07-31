@@ -1,9 +1,6 @@
-import io.github.smootheez.LoaderType
-import io.github.smootheez.curseforge.EnvironmentType
-
 plugins {
     id("net.fabricmc.fabric-loom")
-    id("io.github.smootheez.mc-mod-publisher")
+    id("mod-publisher")
     `maven-publish`
 //    signing
 }
@@ -97,24 +94,25 @@ java {
     }
 }
 
-mcModPublisher {
+modPublisher {
     displayName = "$modName $mcModVersion"
     version = mcModVersion
     releaseType = modReleaseType
     changelog = rootProject.file("changelogs/v$mcModVersion.md").readText()
-    files.from(tasks.named("jar"))
-    gameVersions.addAll(listOf("26.1", "26.1.1", "26.1.2"))
-    loaders.addAll(listOf(LoaderType.FABRIC))
+    versions = listOf("26.1", "26.1.1", "26.1.2")
+    loaders = listOf("fabric")
+    file.set(file("build/libs/$modId-$mcModVersion.jar"))
 
     curseforge {
         token = System.getenv("CURSEFORGE_TOKEN")
         projectId = curseforgeId
-        environmentType = listOf(EnvironmentType.CLIENT)
+        environment = "Client"
     }
 
     modrinth {
         token = System.getenv("MODRINTH_TOKEN")
         projectId = modrinthId
+        environment = "client_only_server_optional"
     }
 }
 

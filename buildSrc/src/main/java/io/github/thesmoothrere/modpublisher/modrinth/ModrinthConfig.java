@@ -6,7 +6,7 @@ import org.gradle.api.provider.Property;
 import org.gradle.api.tasks.Nested;
 
 public abstract class ModrinthConfig extends PublisherConfig {
-    public abstract Property<Boolean> isFeatured();
+    public abstract Property<Boolean> getFeatured();
 
     public abstract Property<String> getStatus();
 

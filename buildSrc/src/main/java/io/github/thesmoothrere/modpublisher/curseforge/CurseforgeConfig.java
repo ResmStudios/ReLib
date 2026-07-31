@@ -6,9 +6,9 @@ import org.gradle.api.provider.Property;
 import org.gradle.api.tasks.Nested;
 
 public abstract class CurseforgeConfig extends PublisherConfig {
-    public abstract Property<String> changelogType();
+    public abstract Property<String> getChangelogType();
 
-    public abstract Property<Boolean> isManualRelease();
+    public abstract Property<Boolean> getManualRelease();
 
     public abstract Property<String> getEnvironment();
 

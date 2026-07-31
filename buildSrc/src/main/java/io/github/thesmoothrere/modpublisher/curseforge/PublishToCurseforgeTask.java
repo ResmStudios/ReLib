@@ -47,10 +47,10 @@ public abstract class PublishToCurseforgeTask extends DefaultTask {
         CurseforgePayload payload = new CurseforgePayload(
                 extension.getDisplayName().get(),
                 extension.getChangelog().get(),
-                curseforge.changelogType().getOrElse("markdown"),
+                curseforge.getChangelogType().getOrElse("markdown"),
                 extension.getReleaseType().getOrElse("release"),
                 combinedGameVersions,
-                curseforge.isManualRelease().getOrElse(false),
+                curseforge.getManualRelease().getOrElse(false),
                 new CurseforgeRelations(List.copyOf(relationItems))
         );
 

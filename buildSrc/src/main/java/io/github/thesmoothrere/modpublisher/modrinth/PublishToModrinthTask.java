@@ -46,7 +46,7 @@ public abstract class PublishToModrinthTask extends DefaultTask {
                 extension.getVersions().get(),
                 extension.getReleaseType().getOrElse("release"),
                 extension.getLoaders().get(),
-                modrinthConfig.isFeatured().getOrElse(true),
+                modrinthConfig.getFeatured().getOrElse(true),
                 modrinthConfig.getStatus().getOrElse("listed"),
                 modrinthConfig.getEnvironment().get()
         );
