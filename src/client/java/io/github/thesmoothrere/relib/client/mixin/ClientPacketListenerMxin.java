@@ -1,14 +1,11 @@
 package io.github.thesmoothrere.relib.client.mixin;
 
-import com.mojang.brigadier.CommandDispatcher;
 import io.github.thesmoothrere.relib.client.command.ClientCommandRegistry;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.ClientSuggestionContext;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
-import net.minecraft.network.protocol.game.ClientboundCommandSuggestionsPacket;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -23,9 +20,6 @@ public abstract class ClientPacketListenerMxin {
     @Final
     private ClientSuggestionContext suggestionsProvider;
 
-    @Shadow
-    private CommandDispatcher<ClientSuggestionProvider> commands;
-
     @Inject(
             method = "sendCommand",
             at = @At("HEAD"),
@@ -36,13 +30,6 @@ public abstract class ClientPacketListenerMxin {
             ci.cancel();
         }
     }
-
-    @SuppressWarnings({"unchecked", "rawtypes"})
-    @Inject(method = "handleCommandSuggestions", at = @At("RETURN"))
-    private void mergeCommands(ClientboundCommandSuggestionsPacket packet, CallbackInfo ci) {
-        ClientCommandRegistry.mergeCommandsIntoVanilla((CommandDispatcher) this.commands, this.suggestionsProvider);
-    }
-
 
     @Inject(method = "sendUnattendedCommand", at = @At("HEAD"), cancellable = true)
     private void onSendCommand(String command, Screen screenAfterCommand, CallbackInfo ci) {

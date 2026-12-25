@@ -9,19 +9,18 @@ import io.github.thesmoothrere.relib.api.ConfigApi;
 import io.github.thesmoothrere.relib.config.ConfigManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 
 import java.util.Optional;
 
 public class ReLibCommand {
-    public void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+    public void register(CommandDispatcher<SuggestionContext> dispatcher) {
         dispatcher.register(
-                LiteralArgumentBuilder.<CommandSourceStack>literal("relib").then(
-                        LiteralArgumentBuilder.<CommandSourceStack>literal("reload")
+                LiteralArgumentBuilder.<SuggestionContext>literal("relib").then(
+                        LiteralArgumentBuilder.<SuggestionContext>literal("reload")
                                 .executes(this::reloadAllConfigs)
-                                .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("config", StringArgumentType.string())
+                                .then(RequiredArgumentBuilder.<SuggestionContext, String>argument("config", StringArgumentType.string())
                                         .suggests((ctx, cb) -> SuggestionContext.suggest(ConfigManager.getRegisteredConfigNames(), cb))
                                         .executes(this::reloadSingleConfig)
                                 )
@@ -29,13 +28,13 @@ public class ReLibCommand {
         );
     }
 
-    private int reloadAllConfigs(CommandContext<CommandSourceStack> context) {
+    private int reloadAllConfigs(CommandContext<SuggestionContext> context) {
         ConfigManager.reloadAll();
         sendFeedback("All configurations reloaded successfully!");
         return 1;
     }
 
-    private int reloadSingleConfig(CommandContext<CommandSourceStack> context) {
+    private int reloadSingleConfig(CommandContext<SuggestionContext> context) {
         String targetName = StringArgumentType.getString(context, "config");
         Optional<ConfigApi> configOpt = ConfigManager.getByName(targetName);
 

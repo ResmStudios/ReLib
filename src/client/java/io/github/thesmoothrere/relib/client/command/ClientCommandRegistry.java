@@ -2,22 +2,22 @@ package io.github.thesmoothrere.relib.client.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.ArgumentBuilder;
-import com.mojang.brigadier.context.SuggestionContext;
 import com.mojang.brigadier.exceptions.BuiltInExceptionProvider;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.CommandNode;
 import io.github.thesmoothrere.relib.Constants;
-import io.github.thesmoothrere.relib.client.mixin.ClientSuggestionProviderAccessor;
+import io.github.thesmoothrere.relib.client.mixin.CommandBoxAccessor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.SuggestionBox;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class ClientCommandRegistry {
-    public static final CommandDispatcher<CommandSourceStack> DISPATCHER = new CommandDispatcher<>();
+    public static final CommandDispatcher<SuggestionContext> DISPATCHER = new CommandDispatcher<>();
 
     public static void init() {
         new ReLibCommand().register(DISPATCHER);
@@ -27,7 +27,7 @@ public class ClientCommandRegistry {
      * Tries to execute a client command.
      * Returns true if handled locally, false if it should fall back to the server.
      */
-    public static boolean executeClientCommand(String command, CommandSourceStack source) {
+    public static boolean executeClientCommand(String command, SuggestionContext source) {
         try {
             DISPATCHER.execute(command, source);
             return true; // Command executed cleanly! Cancel server packet.
@@ -41,7 +41,7 @@ public class ClientCommandRegistry {
 
             // The command IS a client command, but the user typed wrong arguments!
             // Print the red syntax error directly to their chat screen.
-            Minecraft client = ((ClientSuggestionProviderAccessor) source).getMinecraft();
+            Minecraft client = Minecraft.getInstance();
             if (client.player != null) {
                 client.player.sendSystemMessage(Component.literal(e.getMessage()).withStyle(ChatFormatting.RED));
             }
@@ -52,28 +52,25 @@ public class ClientCommandRegistry {
         }
     }
 
-    public static void mergeCommandsIntoVanilla(CommandDispatcher<CommandSourceStack> target, CommandSourceStack source) {
-        Map<CommandNode<SuggestionContext>, CommandNode<CommandSourceStack>> nodes = new HashMap<>();
+    public static void mergeCommandsIntoVanilla(SuggestionBox suggestionBox) {
+        CommandDispatcher<SuggestionContext> target = ((CommandBoxAccessor) suggestionBox).relib$getDispatcher();
+        Map<CommandNode<SuggestionContext>, CommandNode<SuggestionContext>> nodes = new HashMap<>();
 
         // Map our root straight to vanilla's root target
         nodes.put(DISPATCHER.getRoot(), target.getRoot());
 
         // Deep copy children over safely
-        copyChildren(DISPATCHER.getRoot(), target.getRoot(), source, nodes);
+        copyChildren(DISPATCHER.getRoot(), target.getRoot(), nodes);
     }
 
-    @SuppressWarnings({"unchecked", "rawtypes"})
     private static void copyChildren(
             CommandNode<SuggestionContext> root,
-            CommandNode<CommandSourceStack> newRoot,
-            SuggestionContext source,
-            Map<CommandNode<SuggestionContext>, CommandNode<CommandSourceStack>> nodes
+            CommandNode<SuggestionContext> newRoot,
+            Map<CommandNode<SuggestionContext>, CommandNode<SuggestionContext>> nodes
     ) {
         for (CommandNode<SuggestionContext> child : root.getChildren()) {
-            if (!child.canUse(source)) continue;
-
             // Generate an argument builder matching vanilla's source type expectation
-            ArgumentBuilder builder = child.createBuilder();
+            ArgumentBuilder<SuggestionContext, ?> builder = child.createBuilder();
 
             // Strip out operational constraints, forcing them to always visible on client
             builder.requires(s -> true);
@@ -88,12 +85,12 @@ public class ClientCommandRegistry {
                 builder.redirect(nodes.get(builder.getRedirect()));
             }
 
-            CommandNode<CommandSourceStack> result = builder.build();
+            CommandNode<SuggestionContext> result = builder.build();
             nodes.put(child, result);
             newRoot.addChild(result);
 
             if (!child.getChildren().isEmpty()) {
-                copyChildren(child, (CommandNode) result, source, nodes);
+                copyChildren(child, result, nodes);
             }
         }
     }

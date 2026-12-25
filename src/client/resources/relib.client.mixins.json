@@ -3,8 +3,9 @@
   "package": "io.github.thesmoothrere.relib.client.mixin",
   "compatibilityLevel": "JAVA_25",
   "client": [
+    "ClientCommonPacketListenerMixin",
     "ClientPacketListenerMxin",
-    "ClientSuggestionProviderAccessor"
+    "CommandBoxAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
