@@ -10,5 +10,3 @@ pluginManagement {
 }
 
 rootProject.name = extra["modId"] as String
-
-include("26.1")

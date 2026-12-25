@@ -2,6 +2,7 @@ package io.github.thesmoothrere.relib.client.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.ArgumentBuilder;
+import com.mojang.brigadier.context.SuggestionContext;
 import com.mojang.brigadier.exceptions.BuiltInExceptionProvider;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.tree.CommandNode;
@@ -9,15 +10,14 @@ import io.github.thesmoothrere.relib.Constants;
 import io.github.thesmoothrere.relib.client.mixin.ClientSuggestionProviderAccessor;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 
 import java.util.HashMap;
 import java.util.Map;
 
 public class ClientCommandRegistry {
-    public static final CommandDispatcher<ClientSuggestionProvider> DISPATCHER = new CommandDispatcher<>();
+    public static final CommandDispatcher<CommandSourceStack> DISPATCHER = new CommandDispatcher<>();
 
     public static void init() {
         new ReLibCommand().register(DISPATCHER);
@@ -27,7 +27,7 @@ public class ClientCommandRegistry {
      * Tries to execute a client command.
      * Returns true if handled locally, false if it should fall back to the server.
      */
-    public static boolean executeClientCommand(String command, ClientSuggestionProvider source) {
+    public static boolean executeClientCommand(String command, CommandSourceStack source) {
         try {
             DISPATCHER.execute(command, source);
             return true; // Command executed cleanly! Cancel server packet.
@@ -52,8 +52,8 @@ public class ClientCommandRegistry {
         }
     }
 
-    public static void mergeCommandsIntoVanilla(CommandDispatcher<SharedSuggestionProvider> target, ClientSuggestionProvider source) {
-        Map<CommandNode<ClientSuggestionProvider>, CommandNode<SharedSuggestionProvider>> nodes = new HashMap<>();
+    public static void mergeCommandsIntoVanilla(CommandDispatcher<CommandSourceStack> target, CommandSourceStack source) {
+        Map<CommandNode<SuggestionContext>, CommandNode<CommandSourceStack>> nodes = new HashMap<>();
 
         // Map our root straight to vanilla's root target
         nodes.put(DISPATCHER.getRoot(), target.getRoot());
@@ -64,12 +64,12 @@ public class ClientCommandRegistry {
 
     @SuppressWarnings({"unchecked", "rawtypes"})
     private static void copyChildren(
-            CommandNode<ClientSuggestionProvider> root,
-            CommandNode<SharedSuggestionProvider> newRoot,
-            ClientSuggestionProvider source,
-            Map<CommandNode<ClientSuggestionProvider>, CommandNode<SharedSuggestionProvider>> nodes
+            CommandNode<SuggestionContext> root,
+            CommandNode<CommandSourceStack> newRoot,
+            SuggestionContext source,
+            Map<CommandNode<SuggestionContext>, CommandNode<CommandSourceStack>> nodes
     ) {
-        for (CommandNode<ClientSuggestionProvider> child : root.getChildren()) {
+        for (CommandNode<SuggestionContext> child : root.getChildren()) {
             if (!child.canUse(source)) continue;
 
             // Generate an argument builder matching vanilla's source type expectation
@@ -88,7 +88,7 @@ public class ClientCommandRegistry {
                 builder.redirect(nodes.get(builder.getRedirect()));
             }
 
-            CommandNode<SharedSuggestionProvider> result = builder.build();
+            CommandNode<CommandSourceStack> result = builder.build();
             nodes.put(child, result);
             newRoot.addChild(result);
 

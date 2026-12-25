@@ -6,8 +6,9 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientPacketListener;
+import net.minecraft.client.multiplayer.ClientSuggestionContext;
 import net.minecraft.client.multiplayer.ClientSuggestionProvider;
-import net.minecraft.network.protocol.game.ClientboundCommandsPacket;
+import net.minecraft.network.protocol.game.ClientboundCommandSuggestionsPacket;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -20,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ClientPacketListenerMxin {
     @Shadow
     @Final
-    private ClientSuggestionProvider suggestionsProvider;
+    private ClientSuggestionContext suggestionsProvider;
 
     @Shadow
     private CommandDispatcher<ClientSuggestionProvider> commands;
@@ -37,8 +38,8 @@ public abstract class ClientPacketListenerMxin {
     }
 
     @SuppressWarnings({"unchecked", "rawtypes"})
-    @Inject(method = "handleCommands", at = @At("RETURN"))
-    private void mergeCommands(ClientboundCommandsPacket packet, CallbackInfo ci) {
+    @Inject(method = "handleCommandSuggestions", at = @At("RETURN"))
+    private void mergeCommands(ClientboundCommandSuggestionsPacket packet, CallbackInfo ci) {
         ClientCommandRegistry.mergeCommandsIntoVanilla((CommandDispatcher) this.commands, this.suggestionsProvider);
     }
 

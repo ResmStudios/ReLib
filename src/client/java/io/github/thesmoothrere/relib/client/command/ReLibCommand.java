@@ -9,33 +9,33 @@ import io.github.thesmoothrere.relib.api.ConfigApi;
 import io.github.thesmoothrere.relib.config.ConfigManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.multiplayer.ClientSuggestionProvider;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 
 import java.util.Optional;
 
 public class ReLibCommand {
-    public void register(CommandDispatcher<ClientSuggestionProvider> dispatcher) {
+    public void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         dispatcher.register(
-                LiteralArgumentBuilder.<ClientSuggestionProvider>literal("relib").then(
-                        LiteralArgumentBuilder.<ClientSuggestionProvider>literal("reload")
+                LiteralArgumentBuilder.<CommandSourceStack>literal("relib").then(
+                        LiteralArgumentBuilder.<CommandSourceStack>literal("reload")
                                 .executes(this::reloadAllConfigs)
-                                .then(RequiredArgumentBuilder.<ClientSuggestionProvider, String>argument("config", StringArgumentType.string())
-                                        .suggests((ctx, cb) -> SharedSuggestionProvider.suggest(ConfigManager.getRegisteredConfigNames(), cb))
+                                .then(RequiredArgumentBuilder.<CommandSourceStack, String>argument("config", StringArgumentType.string())
+                                        .suggests((ctx, cb) -> SuggestionContext.suggest(ConfigManager.getRegisteredConfigNames(), cb))
                                         .executes(this::reloadSingleConfig)
                                 )
                 )
         );
     }
 
-    private int reloadAllConfigs(CommandContext<ClientSuggestionProvider> context) {
+    private int reloadAllConfigs(CommandContext<CommandSourceStack> context) {
         ConfigManager.reloadAll();
         sendFeedback("All configurations reloaded successfully!");
         return 1;
     }
 
-    private int reloadSingleConfig(CommandContext<ClientSuggestionProvider> context) {
+    private int reloadSingleConfig(CommandContext<CommandSourceStack> context) {
         String targetName = StringArgumentType.getString(context, "config");
         Optional<ConfigApi> configOpt = ConfigManager.getByName(targetName);
 
