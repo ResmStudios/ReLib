@@ -102,7 +102,7 @@ modPublisher {
     version = mcModVersion
     releaseType = modReleaseType
     changelog = rootProject.file("changelogs/v$mcModVersion.md").readText()
-    versions = listOf("26.1", "26.1.1", "26.1.2")
+    versions = listOf("26.4")
     loaders = listOf("fabric")
     environment = EnvType.CLIENT
     file.set(file("build/libs/$modId-$mcModVersion.jar"))
